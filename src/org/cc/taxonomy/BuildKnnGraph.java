@@ -11,7 +11,7 @@ public final class BuildKnnGraph {
         }
         Path input = Path.of(args.length >= 1 ? args[0] : "diva-embeddings.ser");
         Path output = Path.of(args.length >= 2 ? args[1] : "diva-knn.bin");
-        int k = args.length >= 3 ? Integer.parseInt(args[2]) : 15;
+        int k = args.length >= 3 ? Integer.parseInt(args[2]) : 10;
         if (k < 0) {
             throw new IllegalArgumentException("k must be non-negative");
         }
