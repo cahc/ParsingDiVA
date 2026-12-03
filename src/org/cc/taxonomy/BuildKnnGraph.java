@@ -9,8 +9,8 @@ public final class BuildKnnGraph {
         if (args.length > 3) {
             throw new IllegalArgumentException("Usage: BuildKnnGraph [embeddings.ser [graph.bin [k]]]");
         }
-        Path input = Path.of(args.length >= 1 ? args[0] : "diva-embeddings.ser");
-        Path output = Path.of(args.length >= 2 ? args[1] : "diva-knn.bin");
+        Path input = Path.of(args.length >= 1 ? args[0] : "diva-embeddings_2026-12-02.ser");
+        Path output = Path.of(args.length >= 2 ? args[1] : "diva-knn_2026-12-02.bin");
         int k = args.length >= 3 ? Integer.parseInt(args[2]) : 10;
         if (k < 0) {
             throw new IllegalArgumentException("k must be non-negative");

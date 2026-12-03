@@ -46,8 +46,8 @@ public class EmbedDivaTsv {
         if (args.length > 4) {
             throw new IllegalArgumentException("Usage: EmbedDivaTsv [input.tsv] [output.ser] [server] [batchSize]");
         }
-        Path input = Path.of(args.length > 0 ? args[0] : "diva-embedding-input.tsv");
-        Path output = Path.of(args.length > 1 ? args[1] : "diva-embeddings.ser").toAbsolutePath().normalize();
+        Path input = Path.of(args.length > 0 ? args[0] : "diva-embedding-input_2026-12-02.tsv");
+        Path output = Path.of(args.length > 1 ? args[1] : "diva-embeddings_2026-12-02.ser").toAbsolutePath().normalize();
         String server = args.length > 2 ? args[2] : "tcp://pro:5555";
         int batchSize = args.length > 3 ? Integer.parseInt(args[3]) : DEFAULT_BATCH_SIZE;
         if (batchSize <= 0) {

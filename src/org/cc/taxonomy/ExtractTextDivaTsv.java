@@ -4,6 +4,7 @@ import cc.FilePathConstants;
 import cc.TextUtils.CleanAndCompare;
 import cc.database.BerkeleyStorage;
 import cc.database.ScopusRecord;
+import com.googlecode.cqengine.query.parser.cqn.grammar.CQNGrammarParser;
 import com.sleepycat.persist.EntityCursor;
 import com.sleepycat.persist.PrimaryIndex;
 
@@ -219,35 +220,51 @@ public class ExtractTextDivaTsv {
 
     public static void main(String[] args) throws SQLException, IOException {
         boolean isWindows = System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("windows");
-        Path dataDirectory = Path.of(isWindows ? "C:\\opt\\bibliometric_gui_static_data_files"
-                : "/opt/bibliometric_gui_static_data_files");
-        Path norwegianParquet = dataDirectory.resolve(
-                "Norwegian model (including external authors)_2026-11-26 01-05.parquet");
-        Path matchesParquet = dataDirectory.resolve("DIVA_PID_TO_SCIVAL_EID_20261126_010148.parquet");
-        Path extraParquet = dataDirectory.resolve(
-                "Norwegian model extra data (abstracts, keywords and classifications)_2026-11-26 01-05.parquet");
-        Path output = Path.of(args.length == 0 ? "diva-embedding-input.tsv" : args[0]);
+
+        Path dataDirectory = Path.of(isWindows ? "C:\\opt\\bibliometric_gui_static_data_files" : "/opt/bibliometric_gui_static_data_files");
+        Path norwegianParquet = dataDirectory.resolve("Norwegian model (including external authors)_2026-12-02 02-20.parquet");
+        Path extraParquet = dataDirectory.resolve("Norwegian model extra data (abstracts, keywords and classifications)_2026-12-02 02-20.parquet");
+
+        Pattern pattern = Pattern.compile("20\\d{2}-\\d{2}-\\d{2}");
+        Matcher match1 = pattern.matcher(norwegianParquet.toString());
+        Matcher match2 = pattern.matcher(extraParquet.toString());
+        String date = null;
+        if(match1.find()) { date = match1.group(); }
+        if(match2.find()) {
+
+            if(date == null || !date.equals(match2.group()) ) throw new RuntimeException("Missing date");
+
+        } else {
+
+            throw  new RuntimeException("Missing date");
+
+        }
+
+        System.out.println("File date info: " + date);
+
+        Path output = Path.of(args.length == 0 ? "diva-embedding-input_" + date+".tsv" : args[0]);
 
         List<Long> eligiblePids = getNorwegianEligiblePids(norwegianParquet);
         System.out.println("Eligible PIDs " + eligiblePids.size());
-
-        Map<String, String> pidToEid = getEligibleSciValMatches(norwegianParquet, matchesParquet);
-        System.out.println("Eligible SciVal matched: " + pidToEid.size());
-        System.out.println("SciVal coverage: " + (pidToEid.size() / (double) eligiblePids.size()) * 100.0);
 
         int written = writeEmbeddingInput(norwegianParquet, extraParquet, output);
         System.out.println("Wrote " + written + " embedding texts to " + output.toAbsolutePath().normalize());
 
 
 
-        System.exit(0);
+
+
+        //Path matchesParquet = dataDirectory.resolve("DIVA_PID_TO_SCIVAL_EID_20261126_010148.parquet");
+        //Map<String, String> pidToEid = getEligibleSciValMatches(norwegianParquet, matchesParquet);
+        //System.out.println("Eligible SciVal matched: " + pidToEid.size());
+        //System.out.println("SciVal coverage: " + (pidToEid.size() / (double) eligiblePids.size()) * 100.0);
 
         /*
 
 
         Local DB with UMU records from Scopus, potentially use these for augmenting some PID/DiVA records that lacks, e.g., abstract
 
-         */
+
 
         BerkeleyStorage<String, ScopusRecord> berkeleyStorage = new BerkeleyStorage<>(FilePathConstants.SCOPUS_DB, false, false, String.class, ScopusRecord.class, null);
         PrimaryIndex<String, ScopusRecord> primaryIndex = berkeleyStorage.getPrimaryIndex();
@@ -261,7 +278,7 @@ public class ExtractTextDivaTsv {
         iterator.close();
         berkeleyStorage.close();
 
-
+   */
 
 
 

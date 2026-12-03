@@ -1,0 +1,80 @@
+{
+  "0": {
+    "label": "Health and Welfare"
+  },
+  "1": {
+    "label": "Cancer and Surgery"
+  },
+  "2": {
+    "label": "Nordic Cultural Studies"
+  },
+  "3": {
+    "label": "Economy and Governance"
+  },
+  "4": {
+    "label": "Microbiology and Biochemistry"
+  },
+  "5": {
+    "label": "Neuroscience and Neurology"
+  },
+  "6": {
+    "label": "Education Research"
+  },
+  "7": {
+    "label": "Ecosystems and Biogeochemistry"
+  },
+  "8": {
+    "label": "Computing and Interaction"
+  },
+  "9": {
+    "label": "Cardiovascular Health"
+  },
+  "10": {
+    "label": "Materials and Energy"
+  },
+  "11": {
+    "label": "Nutrition, Metabolism, Reproduction"
+  },
+  "12": {
+    "label": "Environment, Respiratory Health"
+  },
+  "13": {
+    "label": "Applied Computational Engineering"
+  },
+  "14": {
+    "label": "Infection and Climate"
+  },
+  "15": {
+    "label": "Dentistry and Regeneration"
+  },
+  "16": {
+    "label": "Musculoskeletal Health"
+  },
+  "17": {
+    "label": "Photosynthesis and Genomics"
+  },
+  "18": {
+    "label": "Policing and Emergencies"
+  },
+  "19": {
+    "label": "Mathematics and Statistics"
+  },
+  "20": {
+    "label": "Sport and Health"
+  },
+  "21": {
+    "label": "Rheumatic Disease Research"
+  },
+  "22": {
+    "label": "Plasma Physics"
+  },
+  "23": {
+    "label": "Ethics and Philosophy"
+  },
+  "24": {
+    "label": "Precision Laser Spectroscopy"
+  },
+  "25": {
+    "label": "Feminist Peacebuilding"
+  }
+}
